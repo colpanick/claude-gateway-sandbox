@@ -3,7 +3,7 @@ set -euo pipefail
 exec > >(tee -a /var/log/workstation-bootstrap.log) 2>&1
 set +x
 
-dnf install -y git curl jq tar gzip nodejs npm
+dnf install -y git curl jq tar gzip nodejs npm awscli
 # Links availability varies by AL2023 repository snapshot; fail clearly if absent.
 if ! dnf install -y links; then
   echo 'Links package unavailable. Trying w3m as a terminal browser fallback.'
@@ -27,5 +27,5 @@ update-ca-trust
 
 # Official Claude Code native installer. Run as the unprivileged interactive user.
 # Installer can change upstream; bootstrap logs will show an explicit failure.
-runuser -l ec2-user -c 'curl -fsSL https://claude.ai/install.sh | bash'
+runuser -l ec2-user -c 'set -o pipefail; curl -fsSL https://claude.ai/install.sh | bash'
 echo 'Workstation bootstrap finished'

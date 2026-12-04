@@ -87,3 +87,13 @@ Do not delete the VPC before the Gateway and Dex stacks are gone. Tagging applie
 - EC2 bootstrap is not tracked by CloudFormation as a health condition. A green stack deployment does not prove Dex or Claude Code installation succeeded.
 - EC2 instances have no inbound SSH or public IPs. SSM requires the instance profile, agent, and SSM endpoints to be healthy.
 - No guarantee that the unchanged Gateway handles every OIDC variation. Verify discovery, issuer, client credentials, redirect URI and claims during integration.
+
+## IMPORTANT: Gateway-to-Dex TLS compatibility gate (unresolved)
+
+The generated self-signed certificate is trusted by the workstation, **not automatically by Amazon's unchanged Gateway container**. The Gateway performs HTTPS OIDC discovery and token exchanges with Dex. If it validates the issuer certificate against its container trust store, authentication will fail. **Do not consider this a working end-to-end deployment until the Gateway trust behavior is established.** Do not disable certificate validation to bypass this.
+
+The preferred path is to inspect the Gateway's documented OIDC trust/pinning mechanism and configure it through supported external settings, if available. If it has no such mechanism, a publicly trusted certificate or an explicit exception to the no-Gateway-modification requirement must be discussed before completing authentication testing. No modification to Amazon's Gateway project is included here.
+
+## Validation notes
+
+This package has been checked for shell syntax and JSON syntax but has **not** passed TypeScript compilation or CDK synthesis in this environment (package installation unavailable). Run `npm install && npm run build && npx cdk synth -c tlsSecretArn=...` before any AWS deployment. A successful CDK deploy does not prove EC2 user-data succeeded.
