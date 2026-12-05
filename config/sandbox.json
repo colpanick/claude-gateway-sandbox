@@ -1,0 +1,12 @@
+{
+  "region": "us-east-1",
+  "vpcCidr": "10.150.0.0/16",
+  "zone": "sandbox.internal",
+  "gatewayHostname": "gateway.sandbox.internal",
+  "dexHostname": "dex.sandbox.internal",
+  "dexInstanceType": "t3.micro",
+  "workstationInstanceType": "t3.small",
+  "dexImage": "ghcr.io/dexidp/dex:v2.41.1",
+  "oidcClientId": "claude-gateway",
+  "tags": {"Project":"ClaudeGatewayTest","Environment":"Sandbox","ManagedBy":"CDK"}
+}
