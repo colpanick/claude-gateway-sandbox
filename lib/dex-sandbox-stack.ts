@@ -72,11 +72,14 @@ export class DexSandboxStack extends cdk.Stack {
       blockDevices: [{ deviceName: '/dev/xvda', volume: ec2.BlockDeviceVolume.ebs(20, { encrypted: true }) }],
     });
     const wsBootstrap = fs.readFileSync(path.resolve(__dirname, '../../bootstrap/workstation.sh'), 'utf8');
+    const wsBootstrap = fs.readFileSync(path.resolve(__dirname, '../../bootstrap/gateway-device-login.sh'), 'utf8');
     workstation.userData.addCommands(
       `export AWS_REGION='${cfg.region}'`,
       `export TLS_SECRET_ARN='${tlsSecret.secretArn}'`,
       `export GATEWAY_HOSTNAME='${cfg.gatewayHostname}'`,
-      `export DEX_HOSTNAME='${cfg.dexHostname}'`,
+      `export DEX_HOSTNAME='${cfg.dexHostname}'`,,
+      `echo '${Buffer.from(loginScript).toString('base64')}' | base64 -d > /usr/local/bin/gateway-device-login`,
+      `chmod 755 /usr/local/bin/gateway-device-login`,
       `echo '${Buffer.from(wsBootstrap).toString('base64')}' | base64 -d > /tmp/workstation-bootstrap.sh`,
       `bash /tmp/workstation-bootstrap.sh`,
     );
