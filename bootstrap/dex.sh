@@ -3,7 +3,7 @@ set -euo pipefail
 exec > >(tee -a /var/log/dex-bootstrap.log) 2>&1
 set +x
 
-dnf install -y docker nginx jq httpd-tools awscli curl
+dnf install -y docker nginx jq httpd-tools
 systemctl enable --now docker
 install -d -m 0700 /etc/dex /etc/nginx/sandbox
 
@@ -89,7 +89,7 @@ Wants=network-online.target
 Restart=always
 RestartSec=5
 ExecStartPre=-/usr/bin/docker rm -f dex-sandbox
-ExecStart=/usr/bin/docker run --user 0:0 --name dex-sandbox --rm -p 127.0.0.1:5556:5556 -v /etc/dex:/etc/dex:ro -v /var/lib/dex:/var/dex ${DEX_IMAGE} serve /etc/dex/config.yaml
+ExecStart=/usr/bin/docker run --user 0:0 --name dex-sandbox --rm -p 127.0.0.1:5556:5556 -v /etc/dex:/etc/dex:ro -v /var/lib/dex:/var/dex ${DEX_IMAGE} dex serve /etc/dex/config.yaml
 ExecStop=/usr/bin/docker stop dex-sandbox
 [Install]
 WantedBy=multi-user.target

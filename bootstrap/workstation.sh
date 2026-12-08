@@ -3,7 +3,7 @@ set -euo pipefail
 exec > >(tee -a /var/log/workstation-bootstrap.log) 2>&1
 set +x
 
-dnf install -y git curl jq tar gzip nodejs npm awscli
+dnf install -y git jq tar gzip nodejs npm
 # Links availability varies by AL2023 repository snapshot; fail clearly if absent.
 if ! dnf install -y links; then
   echo 'Links package unavailable. Trying w3m as a terminal browser fallback.'
