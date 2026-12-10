@@ -1,6 +1,8 @@
 {
-  "region": "us-east-1",
-  "vpcCidr": "10.150.0.0/16",
+  "region": "us-east-2",
+  "createVpc": false,
+  "vpcCidr": "10.150.0.0/16",   "_comment1": "vpcCidr is used only when createVpc is true.",
+  "vpcId": "vpc-xxxxxxxx",      "_comment2": "vpcId is only used when createVpc is false.",
   "zone": "sandbox.internal",
   "gatewayHostname": "gateway.sandbox.internal",
   "dexHostname": "dex.sandbox.internal",
@@ -8,5 +10,9 @@
   "workstationInstanceType": "t3.small",
   "dexImage": "ghcr.io/dexidp/dex:v2.41.1",
   "oidcClientId": "claude-gateway",
-  "tags": {"Project":"ClaudeGatewayTest","Environment":"Sandbox","ManagedBy":"CDK"}
+  "tags": {
+    "Project": "ClaudeGatewayTest",
+    "Environment": "Sandbox",
+    "ManagedBy": "CDK"
+  }
 }
