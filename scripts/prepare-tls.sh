@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-REGION="${AWS_REGION:-us-east-1}"
-ZONE="${1:-sandbox.internal}"
+CONFIG="config/sandbox.json"
+REGION=$(jq -er '.region | select(type == "string" and length > 0)' "$CONFIG")
+ZONE=$(jq -er '.zone | select(type == "string" and length > 0)' "$CONFIG")
 OUT="${HOME}/.sandbox-certs/${ZONE}"
 mkdir -p "$OUT"
 chmod 0700 "$OUT"

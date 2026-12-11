@@ -43,15 +43,15 @@ staticClients:
     redirectURIs:
       - https://${GATEWAY_HOSTNAME}/oauth/callback
 staticPasswords:
-  - email: user1@sandbox.internal
+  - email: user1@${DEX_HOSTNAME*.}
     hash: '${HASH1}'
     username: user1
     userID: '00000000-0000-4000-8000-000000000001'
-  - email: user2@sandbox.internal
+  - email: user2@${DEX_HOSTNAME*.}
     hash: '${HASH2}'
     username: user2
     userID: '00000000-0000-4000-8000-000000000002'
-  - email: user3@sandbox.internal
+  - email: user3@${DEX_HOSTNAME*.}
     hash: '${HASH3}'
     username: user3
     userID: '00000000-0000-4000-8000-000000000003'

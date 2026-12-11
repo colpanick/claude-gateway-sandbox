@@ -34,7 +34,7 @@ export class DexSandboxStack extends cdk.Stack {
     for (const secret of [...userSecrets, clientSecret]) secret.grantRead(role);
     tlsSecret.grantRead(role);
     const dexSg = new ec2.SecurityGroup(this, 'DexSecurityGroup', { vpc, allowAllOutbound: true });
-    dexSg.addIngressRule(ec2.Peer.ipv4(vpc.vpcCidr), ec2.Port.tcp(443), 'Private Dex HTTPS');
+    dexSg.addIngressRule(ec2.Peer.ipv4(vpc.vpcCidrBlock), ec2.Port.tcp(443), 'Private Dex HTTPS');
     const ami = ec2.MachineImage.latestAmazonLinux2023({ cpuType: ec2.AmazonLinuxCpuType.X86_64 });
     const dex = new ec2.Instance(this, 'DexInstance', {
       vpc, vpcSubnets: { subnetType: ec2.SubnetType.PRIVATE_WITH_EGRESS },
